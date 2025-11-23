@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | 3-column preview card component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Lexend+Deca:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: hsl(0, 0%, 95%);
+      font-family: 'Lexend Deca', sans-serif;
+    }
+    
+    .card {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 920px;
+    }
+    
+    /* === ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ КАРТОЧЕК === */
+    .left, .center, .right {
+      max-width: 307px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column; /* Элементы внутри карточки в КОЛОНКУ */
+    }
+    
+    /* === САМЫЕ ВАЖНЫЕ СТРОЧКИ ДЛЯ РАССТОЯНИЙ === */
+    .left img, .center img, .right img {
+      margin-bottom: 35px; /* Отступ снизу у иконки = 35px */
+    }
+    
+    .title {
+      font-family: 'Big Shoulders Display', cursive;
+      font-size: 40px;
+      color: hsl(0, 0%, 95%);
+      text-transform: uppercase;
+      margin-bottom: 25px; /* Отступ снизу у заголовка = 25px */
+    }
+    
+    p {
+      color: hsla(0, 0%, 100%, 0.75);
+      line-height: 1.6;
+      margin-bottom: 83px; /* Большой отступ снизу у текста = 83px */
+      flex: 1; /* Забирает всё свободное место */
+    }
+    
+    .left {
+      background-color: hsl(31, 77%, 52%);
+    }
+    
+    .center {
+      background-color: hsl(184, 100%, 22%);
+    }
+    
+    .right {
+      background-color: hsl(179, 100%, 13%);
+    }
+    
+    /* === ПРАВИЛЬНЫЕ КНОПКИ === */
+    .button1, .button2, .button3 {
+      background: hsl(0, 0%, 95%); /* Белый фон */
+      color: inherit; /* Цвет текста унаследует от класса */
+      padding: 12px 30px; /* Внутренние отступы: 12px сверху-снизу, 30px слева-справа */
+      border-radius: 25px; /* Овальная форма */
+      border: 2px solid hsl(0, 0%, 95%); /* Белая рамка толщиной 2px */
+      font-family: 'Lexend Deca', sans-serif;
+      font-size: 15px;
+      cursor: pointer; /* Курсор "рука" при наведении */
+      transition: all 0.3s ease; /* Плавная анимация всех свойств */
+      text-decoration: none; /* Убираем подчеркивание если это ссылка */
+      display: inline-block; /* Чтобы кнопка занимала только нужное место */
+      text-align: center; /* Текст по центру кнопки */
+      
+      /* Эти свойства чтобы кнопка не растягивалась */
+      align-self: flex-start; /* Располагается у левого края */
+      width: auto; /* Ширина по содержимому */
+    }
+    
+    /* === ЦВЕТА ТЕКСТА ДЛЯ КНОПОК === */
+    .button1 {
+      color: hsl(31, 77%, 52%); /* Оранжевый текст */
+    }
+    
+    .button2 {
+      color: hsl(184, 100%, 22%); /* Голубой текст */
+    }
+    
+    .button3 {
+      color: hsl(179, 100%, 13%); /* Темно-зеленый текст */
+    }
+    
+    /* === ЭФФЕКТ ПРИ НАВЕДЕНИИ === */
+    .button1:hover, .button2:hover, .button3:hover {
+      background: transparent; /* Прозрачный фон */
+      color: hsl(0, 0%, 95%); /* Белый текст */
+    }
+    
+    @media (max-width: 768px) {
+      .card {
+        flex-direction: column;
+        max-width: 327px;
+      }
+      
+      .left, .center, .right {
+        max-width: 100%;
+      }
+      
+      p {
+        margin-bottom: 25px; /* Меньший отступ на мобилках */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <img src="images/icon-sedans.svg" alt="Sedan icon">
+      <h1 class="title">Sedans</h1>
+      <p>Choose a sedan for its affordability and excellent fuel economy. Ideal for cruising in the city or on your next road trip.</p>
+      <button class="button1">Learn More</button> <!-- Исправил на button -->
+    </div>
+    <div class="center">
+      <img src="images/icon-suvs.svg" alt="SUV icon">
+      <h1 class="title">SUVs</h1>
+      <p>Take an SUV for its spacious interior, power, and versatility. Perfect for your next family vacation and off-road adventures.</p>
+      <button class="button2">Learn More</button> <!-- Исправил на button -->
+    </div>
+    <div class="right">
+      <img src="images/icon-luxury.svg" alt="Luxury icon">
+      <h1 class="title">Luxury</h1>
+      <p>Cruise in the best car brands without the bloated prices. Enjoy the enhanced comfort of a luxury rental and arrive in style.</p>
+      <button class="button3">Learn More</button> <!-- Исправил на button -->
+    </div>
+  </div>
+</body>
+</html>

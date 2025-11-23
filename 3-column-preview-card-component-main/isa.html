@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | 3-column preview card component</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Подключаем шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Lexend+Deca:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* === БАЗОВЫЕ СТИЛИ ДЛЯ ВСЕХ ЭЛЕМЕНТОВ === */
+* {
+  margin: 0;        /* УБИРАЕМ все внешние отступы у всех элементов */
+  padding: 0;       /* УБИРАЕМ все внутренние отступы у всех элементов */
+  box-sizing: border-box; /* МАГИЯ: ширина = контент + padding + border */
+}
+
+/* === ТЕЛО ВСЕЙ СТРАНИЦЫ === */
+body {
+  background-color: hsl(0, 0%, 95%); /* Светло-серый фон всей страницы */
+  font-family: 'Lexend Deca', sans-serif; /* Основной шрифт для текста */
+  min-height: 100vh; /* Занимай ВСЮ высоту окна браузера */
+  display: flex;     /* Стань flex-контейнером (для центрирования) */
+  justify-content: center; /* Дети, встаньте по ЦЕНТРУ горизонтально! */
+  align-items: center;     /* Дети, встаньте по ЦЕНТРУ вертикально! */
+  padding: 20px;    /* Отступы от краев экрана (чтобы не прилипало) */
+}
+
+/* === ОСНОВНОЙ КОНТЕЙНЕР === */
+.container {
+  max-width: 920px; /* Максимальная ширина контейнера */
+  width: 100%;      /* Занимай всю доступную ширину */
+}
+
+/* === СЕТКА ИЗ 3 КАРТОЧЕК === */
+.cards-grid {
+  display: flex;    /* Карточки, встаньте в РЯД! */
+  border-radius: 8px; /* Скругление углов всей сетки */
+  overflow: hidden;  /* Спрячь всё что вылезает за границы */
+}
+
+/* === НАСТРОЙКИ ДЛЯ ТЕЛЕФОНОВ === */
+@media (max-width: 768px) {
+  .cards-grid {
+    flex-direction: column; /* На телефоне: карточки, встаньте в КОЛОНКУ! */
+    max-width: 327px;       /* Максимальная ширина на мобилке */
+    margin: 0 auto;         /* Центрируем на мобилке */
+  }
+}
+
+/* === ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ КАРТОЧЕК === */
+.card {
+  padding: 48px;    /* Внутренние отступы 48px со всех сторон */
+  display: flex;     /* Стань flex-контейнером */
+  flex-direction: column; /* Дети, встаньте в КОЛОНКУ! */
+  gap: 25px;        /* Расстояние между детьми = 25px */
+}
+
+/* === ИКОНКА МАШИНЫ === */
+.card__icon {
+  width: 64px;      /* Фиксированная ширина иконки */
+  height: 40px;     /* Фиксированная высота иконки */
+}
+
+/* === ЗАГОЛОВОК КАРТОЧКИ === */
+.card__title {
+  font-family: 'Big Shoulders Display', cursive; /* Красивый жирный шрифт */
+  font-size: 40px;  /* Большой размер шрифта */
+  text-transform: uppercase; /* Сделай буквы ЗАГЛАВНЫМИ! */
+  color: hsl(0, 0%, 95%); /* Белый цвет текста */
+}
+
+/* === ОПИСАНИЕ КАРТОЧКИ === */
+.card__description {
+  color: hsla(0, 0%, 100%, 0.75); /* Белый цвет с прозрачностью 75% */
+  line-height: 1.6;  /* Высота строки в 1.6 раза больше (для удобства чтения) */
+  flex: 1;          /* Забирай ВСЁ свободное место (чтобы кнопки были внизу) */
+}
+
+/* === КНОПКА "LEARN MORE" === */
+.card__button {
+  background: hsl(0, 0%, 95%); /* Белый фон кнопки */
+  border: 2px solid hsl(0, 0%, 95%); /* Белая рамка толщиной 2px */
+  padding: 12px 30px; /* Внутренние отступы: 12px сверху-снизу, 30px слева-справа */
+  border-radius: 25px; /* Скругление углов на 25px (овальная кнопка) */
+  font-family: 'Lexend Deca', sans-serif; /* Шрифт как у основного текста */
+  font-size: 15px;   /* Размер шрифта */
+  cursor: pointer;   /* Курсор "рука с пальцем" при наведении */
+  transition: all 0.3s ease; /* Плавное изменение всех свойств за 0.3 секунды */
+  align-self: flex-start; /* Расположись у левого края (не растягивайся) */
+}
+
+/* === КАРТОЧКА СЕДАНА (ОРАНЖЕВАЯ) === */
+.card--sedan {
+  background-color: hsl(31, 77%, 52%); /* Оранжевый фон */
+}
+
+.card--sedan .card__button {
+  color: hsl(31, 77%, 52%); /* Оранжевый текст на кнопке */
+}
+
+/* === КАРТОЧКА ВНЕДОРОЖНИКОВ (ЗЕЛЕНО-ГОЛУБАЯ) === */
+.card--suvs {
+  background-color: hsl(184, 100%, 22%); /* Зелено-голубой фон */
+}
+
+.card--suvs .card__button {
+  color: hsl(184, 100%, 22%); /* Зелено-голубой текст на кнопке */
+}
+
+/* === КАРТОЧКА ЛЮКСА (ТЕМНО-ЗЕЛЕНАЯ) === */
+.card--luxury {
+  background-color: hsl(179, 100%, 13%); /* Темно-зеленый фон */
+}
+
+.card--luxury .card__button {
+  color: hsl(179, 100%, 13%); /* Темно-зеленый текст на кнопке */
+}
+
+/* === ЭФФЕКТ ПРИ НАВЕДЕНИИ НА КНОПКУ === */
+.card__button:hover {
+  background: transparent; /* Прозрачный фон при наведении */
+  color: hsl(0, 0%, 95%); /* Белый текст при наведении */
+}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="cards-grid">
+      
+      <!-- СЕДАН -->
+      <article class="card card--sedan">
+        <img src="images/icon-sedan.svg" alt="Sedan icon" class="card__icon">
+        <h2 class="card__title">Sedans</h2>
+        <p class="card__description">
+          Choose a sedan for its affordability and excellent fuel economy. Ideal for cruising in the city or on your next road trip.
+        </p>
+        <button class="card__button">Learn More</button>
+      </article>
+      
+      <!-- ВНЕДОРОЖНИКИ -->
+      <article class="card card--suvs">
+        <img src="images/icon-suvs.svg" alt="SUVs icon" class="card__icon">
+        <h2 class="card__title">SUVs</h2>
+        <p class="card__description">
+          Take an SUV for its spacious interior, power, and versatility. Perfect for your next family vacation and off-road adventures.
+        </p>
+        <button class="card__button">Learn More</button>
+      </article>
+      
+      <!-- ЛЮКС -->
+      <article class="card card--luxury">
+        <img src="images/icon-luxury.svg" alt="Luxury icon" class="card__icon">
+        <h2 class="card__title">Luxury</h2>
+        <p class="card__description">
+          Cruise in the best car brands without the bloated prices. Enjoy the enhanced comfort of a luxury rental and arrive in style.
+        </p>
+        <button class="card__button">Learn More</button>
+      </article>
+      
+    </div>
+  </main>
+</body>
+</html>
